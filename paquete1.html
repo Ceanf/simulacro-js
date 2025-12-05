@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,7 +32,7 @@
             background-color: var(--card-bg);
             padding: 2rem;
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
             max-width: 700px;
             width: 100%;
         }
@@ -45,8 +46,11 @@
             padding-bottom: 10px;
         }
 
-        h2 { margin: 0; color: var(--accent-color); }
-        
+        h2 {
+            margin: 0;
+            color: var(--accent-color);
+        }
+
         .progress-bar {
             background-color: var(--hover-color);
             height: 8px;
@@ -75,8 +79,8 @@
         }
 
         button.option {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text-color);
             padding: 15px;
             border-radius: 8px;
@@ -121,215 +125,236 @@
             cursor: pointer;
             font-size: 1rem;
         }
-        
-        .btn-next:hover { opacity: 0.9; }
-        .hidden { display: none; }
+
+        .btn-next:hover {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
 
         .result-box {
             text-align: center;
         }
-        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+
+        .result-score {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin: 20px 0;
+        }
     </style>
 </head>
+
 <body>
 
-<div class="container">
-    <header>
-        <span id="question-counter">Pregunta 1</span>
-        <span id="score-display">Puntos: 0</span>
-    </header>
+    <div class="container">
+        <header>
+            <span id="question-counter">Pregunta 1</span>
+            <span id="score-display">Puntos: 0</span>
+        </header>
 
-    <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill"></div>
-    </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
 
-    <div id="quiz-area">
-        <div class="question-text" id="question">Cargando...</div>
-        <div class="options-grid" id="options"></div>
-        <div class="controls">
-            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        <div id="quiz-area">
+            <div class="question-text" id="question">Cargando...</div>
+            <div class="options-grid" id="options"></div>
+            <div class="controls">
+                <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+            </div>
+        </div>
+
+        <div id="result-area" class="hidden result-box">
+            <h2>¡Bloque 1 Completado!</h2>
+            <p>Haz repasado JS – Fundamentos</p>
+            <div class="result-score" id="final-score">0/0</div>
+            <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
         </div>
     </div>
 
-    <div id="result-area" class="hidden result-box">
-        <h2>¡Bloque 1 Completado!</h2>
-        <p>Haz repasado JS – Fundamentos</p>
-        <div class="result-score" id="final-score">0/0</div>
-        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
-    </div>
-</div>
+    <script>
 
-<script>
+        // preguntas (PAQUETE 1: 1-50)
 
-    // preguntas (PAQUETE 1: 1-50)
-    
-   
-    
-    const db = [
-        { q: "¿Cuál de estos NO es un tipo primitivo en JavaScript?", o: ["string", "number", "object", "boolean"], a: 2 },
-        { q: "¿Qué valor imprime console.log(typeof NaN)?", o: ["nan", "number", "undefined", "object"], a: 1 },
-        { q: "¿Cuál es la palabra clave para declarar una variable que no cambia?", o: ["var", "let", "const", "static"], a: 2 },
-        { q: "¿Qué imprime console.log(2 + '2')?", o: ["4", "22", "NaN", "undefined"], a: 1 },
-        { q: "¿Qué operador compara valores SIN convertirlos?", o: ["==", "===", "=", "equals"], a: 1 },
-        { q: "¿Cuál es el resultado de Boolean(0)?", o: ["true", "false", "undefined", "null"], a: 1 },
-        { q: "¿Qué estructura se usa para manejar errores?", o: ["try-catch", "try-if", "error-handler", "catch-if"], a: 0 },
-        { q: "¿Qué palabra reservada define una función?", o: ["define", "fn", "function", "method"], a: 2 },
-        { q: "¿Qué método muestra un mensaje en ventana emergente?", o: ["window.print", "alert", "display", "console.log"], a: 1 },
-        { q: "¿Qué evento se ejecuta cuando un input cambia?", o: ["onclick", "onhover", "onchange", "onpress"], a: 2 },
-        { q: "¿Qué imprime console.log(typeof undefined)?", o: ["object", "string", "undefined", "null"], a: 2 },
-        { q: "¿Cuál es el resultado de 5 > 3 && 2 < 1?", o: ["true", "false", "undefined", "1"], a: 1 },
-        { q: "¿Qué operador retorna true si solo uno es true (exclusivo)?", o: ["&&", "||", "??", "XOR (lógico)"], a: 3 }, 
-        { q: "¿Qué palabra crea un bloque de código?", o: ["[]", "{}", "()", "<>"], a: 1 },
-        { q: "¿Cuál es el bucle que se ejecuta mientras la condición sea verdadera?", o: ["loop-do", "for", "while", "every"], a: 2 },
-        { q: "¿Qué imprime console.log(10 % 3)?", o: ["1", "3", "0", "0.3"], a: 0 },
-        { q: "¿Cuál NO es una salida válida en JS (nativa)?", o: ["console.log", "document.write", "alert", "print()"], a: 3 },
-        { q: "¿Cuál es la sintaxis correcta para una función flecha?", o: ["=> function()", "function => ()", "() => {}", "{} <= ()"], a: 2 },
-        { q: "¿Qué devuelve typeof []?", o: ["array", "object", "list", "collection"], a: 1 },
-        { q: "¿Cuál es el valor de null == undefined?", o: ["true", "false", "error", "ambos son iguales estrictamente"], a: 0 },
-        { q: "¿Qué imprime '5' * 2?", o: ["'52'", "10", "NaN", "undefined"], a: 1 },
-        { q: "¿Qué instrucción detiene un bucle?", o: ["stop", "exit", "break", "return"], a: 2 },
-        { q: "¿Cómo declaras una constante de nombre PI?", o: ["PI = constant;", "const PI;", "const PI = 3.14;", "constant PI = 3.14;"], a: 2 },
-        { q: "¿Qué operador devuelve el tipo de un valor?", o: ["kind", "type()", "typeof", "getType"], a: 2 },
-        { q: "¿Cuál es el resultado de true + true?", o: ["true", "2", "false", "NaN"], a: 1 },
-        { q: "¿Qué hace parseInt('10.9')?", o: ["10.9", "11", "10", "'10'"], a: 2 },
-        { q: "¿Cuál NO es un valor falsy?", o: ["''", "0", "null", "'0'"], a: 3 },
-        { q: "¿Qué evento responde a un clic en un botón?", o: ["onclick", "onpress", "onaction", "onchange"], a: 0 },
-        { q: "¿Cuál método convierte una cadena a mayúsculas?", o: ["toUpperCase()", "upper()", "capitalize()", "toBig()"], a: 0 },
-        { q: "¿Cuál es el resultado de '5' - 2?", o: ["'3'", "3", "NaN", "undefined"], a: 1 },
-        { q: "¿Qué palabra clave evita ejecutar más código dentro del catch/función?", o: ["stop", "throw", "cut", "error"], a: 1 }, 
-        { q: "¿Cuál es el valor de typeof NaN?", o: ["NaN", "null", "number", "undefined"], a: 2 },
-        { q: "¿Cuál es el operador de asignación?", o: ["==", "===", "=", ":="], a: 2 },
-        { q: "¿Qué método muestra texto en la consola?", o: ["log.console", "console.log", "print", "show"], a: 1 },
-        { q: "¿Qué estructura ejecuta código varias veces (definidas)?", o: ["for", "do", "let", "repeat-function"], a: 0 },
-        { q: "¿Qué imprime console.log(3 ** 2)?", o: ["6", "9", "3^2", "32"], a: 1 },
-        { q: "¿Qué palabra reservada define una variable local dentro de un bloque?", o: ["var", "let", "global", "static"], a: 1 },
-        { q: "¿Cuál es el resultado de 2 == '2'?", o: ["false", "true", "NaN", "undefined"], a: 1 },
-        { q: "¿Qué imprime 'hola'.length?", o: ["5", "4", "3", "error"], a: 1 },
-        { q: "¿Cuál es el operador lógico OR?", o: ["&&", "||", "??", "!"], a: 1 },
-        { q: "¿Cuál es el método correcto para redondear al entero más cercano?", o: ["Math.round()", "Math.circle()", "Math.decimal()", "Math.cut()"], a: 0 },
-        { q: "¿Cuál es el valor de undefined + 1?", o: ["1", "undefined", "NaN", "null"], a: 2 },
-        { q: "¿Qué evento ocurre cuando se carga toda la página?", o: ["onload", "onready", "oncreate", "onpage"], a: 0 },
-        { q: "¿Cuál método convierte texto en número flotante?", o: ["float()", "toFloat", "parseFloat()", "parseDecimal()"], a: 2 },
-        { q: "¿Qué imprime console.log(!false)?", o: ["false", "true", "undefined", "0"], a: 1 },
-        { q: "¿Cuál es un operador ternario válido?", o: ["if-else();", "? :", "maybe()", "??"], a: 1 },
-        { q: "¿Cuál es la salida de: console.log('2' + 2 + 2)?", o: ["222", "6", "'24'", "NaN"], a: 0 },
-        { q: "¿Qué tipo de estructura es switch?", o: ["repetitiva", "condicional", "funcional", "matemática"], a: 1 },
-        { q: "¿Qué palabra clave finaliza una función y devuelve un valor?", o: ["stop", "return", "end", "exit"], a: 1 },
-        { q: "¿Cuál es el resultado de 'Hola'[0]?", o: ["H", "o", "undefined", "'Ho'"], a: 0 }
-    ];
 
-    
-    // parte logica
-    
-    let currentIdx = 0;
-    let score = 0;
-    
-    // Elementos del DOM
-    const questionEl = document.getElementById("question");
-    const optionsEl = document.getElementById("options");
-    const nextBtn = document.getElementById("next-btn");
-    const counterEl = document.getElementById("question-counter");
-    const scoreEl = document.getElementById("score-display");
-    const progressEl = document.getElementById("progress-fill");
-    const quizArea = document.getElementById("quiz-area");
-    const resultArea = document.getElementById("result-area");
-    const finalScoreEl = document.getElementById("final-score");
 
-    function loadQuestion() {
-        const data = db[currentIdx];
-        
-        // Actualizar UI
-        questionEl.textContent = `${currentIdx + 1}. ${data.q}`;
-        counterEl.textContent = `Pregunta ${currentIdx + 1} de ${db.length}`;
-        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
-        
-        // Limpiar opciones anteriores
-        optionsEl.innerHTML = "";
-        nextBtn.classList.add("hidden");
+        const db = [
+            { q: "¿Cuál de estos NO es un tipo primitivo en JavaScript?", o: ["string", "number", "object", "boolean"], a: 2 },
+            { q: "¿Qué valor imprime console.log(typeof NaN)?", o: ["nan", "number", "undefined", "object"], a: 1 },
+            { q: "¿Cuál es la palabra clave para declarar una variable que no cambia?", o: ["var", "let", "const", "static"], a: 2 },
+            { q: "¿Qué imprime console.log(2 + '2')?", o: ["4", "22", "NaN", "undefined"], a: 1 },
+            { q: "¿Qué operador compara valores SIN convertirlos?", o: ["==", "===", "=", "equals"], a: 1 },
+            { q: "¿Cuál es el resultado de Boolean(0)?", o: ["true", "false", "undefined", "null"], a: 1 },
+            { q: "¿Qué estructura se usa para manejar errores?", o: ["try-catch", "try-if", "error-handler", "catch-if"], a: 0 },
+            { q: "¿Qué palabra reservada define una función?", o: ["define", "fn", "function", "method"], a: 2 },
+            { q: "¿Qué método muestra un mensaje en ventana emergente?", o: ["window.print", "alert", "display", "console.log"], a: 1 },
+            { q: "¿Qué evento se ejecuta cuando un input cambia?", o: ["onclick", "onhover", "onchange", "onpress"], a: 2 },
+            { q: "¿Qué imprime console.log(typeof undefined)?", o: ["object", "string", "undefined", "null"], a: 2 },
+            { q: "¿Cuál es el resultado de 5 > 3 && 2 < 1?", o: ["true", "false", "undefined", "1"], a: 1 },
+            {
+                q: "¿Cuál de estas expresiones representa un XOR lógico en JavaScript?",
+                o: [
+                    "(a && !b) || (!a && b)",
+                    "a && b",
+                    "a || b",
+                    "a ?? b"
+                ],
+                a: 0
+            },
+            { q: "¿Qué palabra crea un bloque de código?", o: ["[]", "{}", "()", "<>"], a: 1 },
+            { q: "¿Cuál es el bucle que se ejecuta mientras la condición sea verdadera?", o: ["loop-do", "for", "while", "every"], a: 2 },
+            { q: "¿Qué imprime console.log(10 % 3)?", o: ["1", "3", "0", "0.3"], a: 0 },
+            { q: "¿Cuál NO es una salida válida en JS (nativa)?", o: ["console.log", "document.write", "alert", "print()"], a: 3 },
+            { q: "¿Cuál es la sintaxis correcta para una función flecha?", o: ["=> function()", "function => ()", "() => {}", "{} <= ()"], a: 2 },
+            { q: "¿Qué devuelve typeof []?", o: ["array", "object", "list", "collection"], a: 1 },
+            { q: "¿Cuál es el valor de null == undefined?", o: ["true", "false", "error", "ambos son iguales estrictamente"], a: 0 },
+            { q: "¿Qué imprime '5' * 2?", o: ["'52'", "10", "NaN", "undefined"], a: 1 },
+            { q: "¿Qué instrucción detiene un bucle?", o: ["stop", "exit", "break", "return"], a: 2 },
+            { q: "¿Cómo declaras una constante de nombre PI?", o: ["PI = constant;", "const PI;", "const PI = 3.14;", "constant PI = 3.14;"], a: 2 },
+            { q: "¿Qué operador devuelve el tipo de un valor?", o: ["kind", "type()", "typeof", "getType"], a: 2 },
+            { q: "¿Cuál es el resultado de true + true?", o: ["true", "2", "false", "NaN"], a: 1 },
+            { q: "¿Qué hace parseInt('10.9')?", o: ["10.9", "11", "10", "'10'"], a: 2 },
+            { q: "¿Cuál NO es un valor falsy?", o: ["''", "0", "null", "'0'"], a: 3 },
+            { q: "¿Qué evento responde a un clic en un botón?", o: ["onclick", "onpress", "onaction", "onchange"], a: 0 },
+            { q: "¿Cuál método convierte una cadena a mayúsculas?", o: ["toUpperCase()", "upper()", "capitalize()", "toBig()"], a: 0 },
+            { q: "¿Cuál es el resultado de '5' - 2?", o: ["'3'", "3", "NaN", "undefined"], a: 1 },
+            { q: "¿Qué palabra clave evita ejecutar más código dentro del catch/función?", o: ["stop", "throw", "cut", "error"], a: 1 },
+            { q: "¿Cuál es el valor de typeof NaN?", o: ["NaN", "null", "number", "undefined"], a: 2 },
+            { q: "¿Cuál es el operador de asignación?", o: ["==", "===", "=", ":="], a: 2 },
+            { q: "¿Qué método muestra texto en la consola?", o: ["log.console", "console.log", "print", "show"], a: 1 },
+            { q: "¿Qué estructura ejecuta código varias veces (definidas)?", o: ["for", "do", "let", "repeat-function"], a: 0 },
+            { q: "¿Qué imprime console.log(3 ** 2)?", o: ["6", "9", "3^2", "32"], a: 1 },
+            { q: "¿Qué palabra reservada define una variable local dentro de un bloque?", o: ["var", "let", "global", "static"], a: 1 },
+            { q: "¿Cuál es el resultado de 2 == '2'?", o: ["false", "true", "NaN", "undefined"], a: 1 },
+            { q: "¿Qué imprime 'hola'.length?", o: ["5", "4", "3", "error"], a: 1 },
+            { q: "¿Cuál es el operador lógico OR?", o: ["&&", "||", "??", "!"], a: 1 },
+            { q: "¿Cuál es el método correcto para redondear al entero más cercano?", o: ["Math.round()", "Math.circle()", "Math.decimal()", "Math.cut()"], a: 0 },
+            { q: "¿Cuál es el valor de undefined + 1?", o: ["1", "undefined", "NaN", "null"], a: 2 },
+            { q: "¿Qué evento ocurre cuando se carga toda la página?", o: ["onload", "onready", "oncreate", "onpage"], a: 0 },
+            { q: "¿Cuál método convierte texto en número flotante?", o: ["float()", "toFloat", "parseFloat()", "parseDecimal()"], a: 2 },
+            { q: "¿Qué imprime console.log(!false)?", o: ["false", "true", "undefined", "0"], a: 1 },
+            { q: "¿Cuál es un operador ternario válido?", o: ["if-else();", "? :", "maybe()", "??"], a: 1 },
+            { q: "¿Cuál es la salida de: console.log('2' + 2 + 2)?", o: ["222", "6", "'24'", "NaN"], a: 0 },
+            { q: "¿Qué tipo de estructura es switch?", o: ["repetitiva", "condicional", "funcional", "matemática"], a: 1 },
+            { q: "¿Qué palabra clave finaliza una función y devuelve un valor?", o: ["stop", "return", "end", "exit"], a: 1 },
+            { q: "¿Cuál es el resultado de 'Hola'[0]?", o: ["H", "o", "undefined", "'Ho'"], a: 0 }
+        ];
 
-        // Crear botones de opción
-        data.o.forEach((opt, index) => {
-            const btn = document.createElement("button");
-            btn.classList.add("option");
-            btn.textContent = opt;
-            btn.onclick = () => checkAnswer(index, btn, data.a);
-            optionsEl.appendChild(btn);
-        });
-    }
 
-    function checkAnswer(selectedIndex, btn, correctIndex) {
-        // Bloquear todos los botones
-        const allBtns = optionsEl.querySelectorAll(".option");
-        allBtns.forEach(b => b.disabled = true);
+        // parte logica
 
-        if (selectedIndex === correctIndex) {
-            btn.classList.add("correct");
-            score++;
-            scoreEl.textContent = `Puntos: ${score}`;
-        } else {
-            btn.classList.add("wrong");
-            // Mostrar la correcta
-            allBtns[correctIndex].classList.add("correct");
+        let currentIdx = 0;
+        let score = 0;
+
+        // Elementos del DOM
+        const questionEl = document.getElementById("question");
+        const optionsEl = document.getElementById("options");
+        const nextBtn = document.getElementById("next-btn");
+        const counterEl = document.getElementById("question-counter");
+        const scoreEl = document.getElementById("score-display");
+        const progressEl = document.getElementById("progress-fill");
+        const quizArea = document.getElementById("quiz-area");
+        const resultArea = document.getElementById("result-area");
+        const finalScoreEl = document.getElementById("final-score");
+
+        function loadQuestion() {
+            const data = db[currentIdx];
+
+            // Actualizar UI
+            questionEl.textContent = `${currentIdx + 1}. ${data.q}`;
+            counterEl.textContent = `Pregunta ${currentIdx + 1} de ${db.length}`;
+            progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+
+            // Limpiar opciones anteriores
+            optionsEl.innerHTML = "";
+            nextBtn.classList.add("hidden");
+
+            // Crear botones de opción
+            data.o.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.classList.add("option");
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(index, btn, data.a);
+                optionsEl.appendChild(btn);
+            });
         }
 
-        // Mostrar botón siguiente
-        nextBtn.classList.remove("hidden");
-        
-        // Si es la última pregunta, cambiar texto del botón
-        if (currentIdx === db.length - 1) {
-            nextBtn.textContent = "Ver Resultados";
+        function checkAnswer(selectedIndex, btn, correctIndex) {
+            // Bloquear todos los botones
+            const allBtns = optionsEl.querySelectorAll(".option");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                btn.classList.add("correct");
+                score++;
+                scoreEl.textContent = `Puntos: ${score}`;
+            } else {
+                btn.classList.add("wrong");
+                // Mostrar la correcta
+                allBtns[correctIndex].classList.add("correct");
+            }
+
+            // Mostrar botón siguiente
+            nextBtn.classList.remove("hidden");
+
+            // Si es la última pregunta, cambiar texto del botón
+            if (currentIdx === db.length - 1) {
+                nextBtn.textContent = "Ver Resultados";
+            }
         }
-    }
 
-    function nextQuestion() {
-        if (currentIdx < db.length - 1) {
-            currentIdx++;
-            loadQuestion();
-        } else {
-            showResults();
+        function nextQuestion() {
+            if (currentIdx < db.length - 1) {
+                currentIdx++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
         }
-    }
 
-   function showResults() {
-        // Ocultar preguntas y mostrar resultados
-        quizArea.classList.add("hidden");
-        resultArea.classList.remove("hidden");
-        
-        // Llenar barra al 100%
-        progressEl.style.width = "100%";
-        
-        // Mostrar puntaje numérico
-        finalScoreEl.textContent = `${score} / ${db.length}`;
-        
-        // Calcular mensaje personalizado
-        let message = "";
-        const percentage = (score / db.length) * 100;
-        
-        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
-        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
-        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
-        else message = "Necesitas estudiar más los conceptos básicos. 💪";
-        
-        // Verificar si ya existe el mensaje para no duplicarlo si reinician
-        const existingMsg = resultArea.querySelector(".msg-feedback");
-        if (existingMsg) existingMsg.remove();
+        function showResults() {
+            // Ocultar preguntas y mostrar resultados
+            quizArea.classList.add("hidden");
+            resultArea.classList.remove("hidden");
 
-        // Crear y mostrar el mensaje
-        const p = document.createElement("p");
-        p.classList.add("msg-feedback"); 
-        p.textContent = message;
-        p.style.color = "var(--text-color)";
-        p.style.fontSize = "1.2rem";
-        p.style.marginTop = "10px";
-        
-        // Insertar antes del puntaje grande
-        resultArea.insertBefore(p, finalScoreEl);
-    }
+            // Llenar barra al 100%
+            progressEl.style.width = "100%";
 
-   
-    loadQuestion();
+            // Mostrar puntaje numérico
+            finalScoreEl.textContent = `${score} / ${db.length}`;
 
-</script>
+            // Calcular mensaje personalizado
+            let message = "";
+            const percentage = (score / db.length) * 100;
+
+            if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+            else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+            else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+            else message = "Necesitas estudiar más los conceptos básicos. 💪";
+
+            // Verificar si ya existe el mensaje para no duplicarlo si reinician
+            const existingMsg = resultArea.querySelector(".msg-feedback");
+            if (existingMsg) existingMsg.remove();
+
+            // Crear y mostrar el mensaje
+            const p = document.createElement("p");
+            p.classList.add("msg-feedback");
+            p.textContent = message;
+            p.style.color = "var(--text-color)";
+            p.style.fontSize = "1.2rem";
+            p.style.marginTop = "10px";
+
+            // Insertar antes del puntaje grande
+            resultArea.insertBefore(p, finalScoreEl);
+        }
+
+
+        loadQuestion();
+
+    </script>
 
 </body>
+
 </html>
