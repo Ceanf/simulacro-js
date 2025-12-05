@@ -333,8 +333,8 @@
         </nav>
 
         <div class="credits" style="display:flex; align-items:center; gap:6px; justify-content:center;">
-            <span>By <a href="https://www.instagram.com/pollux_cr/" target="_blank"
-                    style="text-decoration:none; color:inherit;">Cean</a></span>
+            <span> <a href="https://github.com/Ceanf" target="_blank"
+                    style="text-decoration:none; color:inherit;"> By Cean</a></span>
             <img src="DIN.gif" alt="Dinosaurio" style="width:24px; height:24px;">
         </div>
 
@@ -381,7 +381,7 @@
             const srcActual = visor.src;
             visor.style.opacity = '0';
             setTimeout(() => {
-                visor.src = srcActual; // recarga el mismo archivo
+                visor.src = srcActual; 
                 visor.onload = () => visor.style.opacity = '1';
             }, 200);
         }
