@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Angular Avanzado (251-300)</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #f38ba8; 
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #1e1e2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+        code {
+            background: #181825;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #f38ba8;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 251</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+        <h2>¡Bloque 6 Completado!</h2>
+        <p>Haz repasado Angular – Avanzado</p>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    
+    // pregunta PAQUETE 6: 251 - 300 (Angular Avanzado)
+    
+
+    const db = [
+        { q: "Las directivas estructurales comienzan con:", o: ["#", "*", "&", "%"], a: 1 },
+        { q: "¿Cuál es una directiva estructural?", o: ["ngColor", "ngStyle", "ngIf", "ngClass"], a: 2 },
+        { q: "¿Cuál es una directiva de atributo?", o: ["*ngIf", "*ngFor", "ngSwitch", "ngClass"], a: 3 },
+        { q: "¿Qué ciclo de vida se ejecuta una sola vez al iniciar el componente?", o: ["ngOnDestroy", "ngAfterViewInit", "ngOnInit", "ngDoCheck"], a: 2 },
+        { q: "¿Qué hook detecta cambios manuales (o en general)?", o: ["ngAfterContentInit", "ngOnChanges", "ngDoCheck", "ngOnDestroy"], a: 2 }, 
+        { q: "¿Qué hook se ejecuta al destruir un componente?", o: ["ngFinish", "ngDestroy", "destroy", "ngOnDestroy"], a: 3 },
+        { q: "¿Qué decorador se usa para detectar cambios en una propiedad de entrada (input)?", o: ["@Change", "@OnChange", "@Input", "@Watch"], a: 2 },
+        { q: "Los pipes personalizados se crean con el decorador:", o: ["@Pipe", "@PipeService", "@CustomPipe", "@Formatter"], a: 0 },
+        { q: "Un pipe personalizado debe implementar:", o: ["PipeFormat", "PipeTransform", "PipeConverter", "PipeAdapter"], a: 1 },
+        { q: "Los servicios de Angular funcionan gracias a:", o: ["Dependency Injection", "Factory Injection", "Auto Injection", "Component Binding"], a: 0 },
+        { q: "Para inyectar un servicio en un componente se usa (sintaxis clásica):", o: ["providers: [MyService]", "constructor(private api: MyService) {}", "main.inject(MyService)", "this.service = inject(MyService)"], a: 1 },
+        { q: "¿Qué método de HttpClient se usa para enviar datos (crear)?", o: [".send()", ".post()", ".push()", ".upload()"], a: 1 },
+        { q: "¿Qué es un Observable?", o: ["Un evento HTML", "Un objeto que emite valores en el tiempo", "Una función de callback", "Una promesa"], a: 1 },
+        { q: "¿Cómo se 'escucha' un Observable?", o: [".then()", ".call()", ".subscribe()", ".run()"], a: 2 },
+        { q: "¿Qué librería usa Angular para Observables?", o: ["RxLite", "RxJS", "JSObservable", "TsFlow"], a: 1 },
+        { q: "¿Qué operador transforma datos en un Observable?", o: ["map()", "filter()", "switchMap()", "Todos los anteriores"], a: 3 }, 
+        { q: "¿Qué operador cancela la suscripción anterior y crea una nueva (útil en búsquedas)?", o: ["mergeMap", "switchMap", "concatMap", "exhaustMap"], a: 1 },
+        { q: "¿Qué operador combina varios Observables?", o: ["combineLatest", "split()", "joinLatest", "concatLatest"], a: 0 },
+        { q: "¿Qué extensión tienen los archivos de Guards?", o: ["*.guard.ts", "*.route.ts", "*.module.ts", "*.protect.ts"], a: 0 },
+        { q: "¿Qué interfaz debe implementar un guard de ruta básica?", o: ["OnGuard", "CanActivate", "RouteGuard", "ProtectRoute"], a: 1 },
+        { q: "¿Qué comando crea un guard?", o: ["ng g guard", "ng guard new", "ng g g", "ng generate guard"], a: 0 },
+        { q: "¿Qué tipo de guard evita que entres a una ruta?", o: ["CanDeactivate", "CanLoad", "CanActivate", "CanCheck"], a: 2 },
+        { q: "¿Qué guard evita que salgas de una ruta?", o: ["CanLeave", "CanExit", "CanDeactivate", "CanStop"], a: 2 },
+        { q: "¿Qué guard protege módulos cargados perezosamente (lazy)?", o: ["CanLoad", "CanLazyLoad", "CanActivateChild", "LazyGuard"], a: 0 },
+        { q: "El Lazy Loading permite:", o: ["Cargar módulos solo cuando se necesitan", "Cargar todo al inicio", "Actualizar Angular automáticamente", "Compartir componentes sin importar módulos"], a: 0 },
+        { q: "¿Cómo se declara un módulo con Lazy Loading (sintaxis moderna)?", o: ["loadModule: () => import()", "lazyLoad: import()", "loadChildren: () => import()", "importLazy()"], a: 2 },
+        { q: "Un módulo que se carga solo cuando se usa se denomina comúnmente:", o: ["OnDemand Module", "Lazy Module", "Layout Module", "Feature Module"], a: 3 }, 
+        { q: "¿Qué comando crea un módulo con routing?", o: ["ng g m module --routing", "ng new module route", "ng g m --r", "ng module route"], a: 0 },
+        { q: "¿Qué archivo define los estilos globales en Angular?", o: ["app.css", "styles.css", "global.css", "angular.css"], a: 1 },
+        { q: "¿Qué archivo maneja el index principal del proyecto?", o: ["main.ts", "index.html", "angular.json", "app.component.html"], a: 1 },
+        { q: "El error NG8001 suele significar:", o: ["Import faltante de un módulo (ej: FormsModule) o componente desconocido", "Error de TypeScript", "Error de versión", "HTML mal escrito"], a: 0 },
+        { q: "Para animaciones en Angular se usa el módulo:", o: ["AnimationJS", "BrowserAnimationsModule", "AngularMotion", "AnimateModule"], a: 1 },
+        { q: "¿Qué comando revisa errores de estilo/código del proyecto?", o: ["ng check", "ng lint", "ng test", "ng verify"], a: 1 },
+        { q: "¿Cuál NO es una forma de comunicación entre componentes?", o: ["@Input", "@Output", "Services compartidos", "NgModule"], a: 3 },
+        { q: "La comunicación padre → hijo usa:", o: ["EventEmitter", "@Input", "@Service", "@Component"], a: 1 },
+        { q: "La comunicación hijo → padre usa:", o: ["@Input", "@Output", "@Give", "@Parent"], a: 1 },
+        { q: "¿Qué es un 'Shared Module'?", o: ["Un módulo para rutas", "Un módulo para compartir componentes/pipes/directivas comunes", "Un módulo de animación", "Un módulo para pruebas"], a: 1 },
+        { q: "Un Feature Module sirve para:", o: ["Dividir la aplicación en secciones lógicas", "Guardar imágenes", "Configurar la base de datos", "Manejar servicios HTTP"], a: 0 },
+        { q: "Para crear formularios reactivos se usa:", o: ["FormsModule", "ReactiveFormsModule", "TemplateFormsModule", "ModelFormsModule"], a: 1 },
+        { q: "¿Qué clase crea un grupo de controles en un formulario reactivo?", o: ["FormGroup", "FormModel", "FormController", "InputGroup"], a: 0 },
+        { q: "Cada campo individual del formulario reactivo se define con:", o: ["FormInput", "FormField", "FormControl", "ControlField"], a: 2 },
+        { q: "El FormBuilder nos permite:", o: ["Construir HTML", "Simplificar la sintaxis de creación de formularios", "Crear observables", "Gestionar módulos"], a: 1 },
+        { q: "¿Qué método accede al valor del formulario completo?", o: ["this.form.input()", "this.form.getValue()", "this.form.value", "this.form.get()"], a: 2 },
+        { q: "¿Qué propiedad es un Observable que detecta cambios en el formulario?", o: ["valueChanges", "onValue", "detectChanges", "trackChanges"], a: 0 },
+        { q: "Un validador incorporado es:", o: ["min()", "required", "validation", "empty"], a: 1 },
+        { q: "¿Dónde se colocan los validators sincrónicos al crear un control?", o: ["En app.module.ts", "En el constructor", "Segundo argumento del FormControl", "Dentro del FormBuilder"], a: 2 },
+        { q: "Para desactivar un control reactivo desde código:", o: ["control.disable()", "control.off()", "control.stop()", "control.hide()"], a: 0 },
+        { q: "Para obtener un control específico del formulario:", o: ["this.form.child()", "this.form.get('campo')", "form.value.campo", "this.form.find()"], a: 1 },
+        { q: "El método patchValue permite:", o: ["Asignar todos los valores obligatoriamente", "Asignar solo algunos valores al formulario", "Eliminar valores", "Reiniciar el formulario"], a: 1 },
+        { q: "reset() sirve para:", o: ["Regresar valores por defecto o vacíos", "Eliminar el formulario del DOM", "Crear otro formulario", "Desactivar el módulo"], a: 0 }
+    ];
+
+   
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 251; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+        
+        progressEl.style.width = "100%";
+        
+        
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+        
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+       
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+       
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+
+   
+    loadQuestion();
+</script>
+
+</body>
+</html>

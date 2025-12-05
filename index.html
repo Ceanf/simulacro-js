@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JS - Simulacro</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        :root {
+            --bg-body: #11111b;
+            --bg-sidebar: #1e1e2e;
+            --hover-item: #313244;
+            --text-main: #cdd6f4;
+            --text-muted: #a6adc8;
+            --accent: #89b4fa;
+            --header-height: 60px;
+            --gradient: linear-gradient(90deg, #89b4fa, #cba6f7);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+
+        .mobile-header {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: var(--bg-sidebar);
+            border-bottom: 1px solid #313244;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-mobile {
+            font-weight: 800;
+            font-size: 1.2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hamburger {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+
+        aside {
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid #313244;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            transition: transform 0.3s ease-in-out;
+            z-index: 1100;
+        }
+
+        .brand-desktop {
+            padding: 25px 20px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            border-bottom: 1px solid #313244;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+
+        nav::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        nav::-webkit-scrollbar-thumb {
+            background: #313244;
+            border-radius: 5px;
+        }
+
+
+        button.menu-item {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 15px;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            border-left: 3px solid transparent;
+        }
+
+        button.menu-item:hover {
+            background-color: var(--hover-item);
+            color: #fff;
+            padding-left: 20px;
+        }
+
+        button.menu-item.active {
+            background-color: rgba(137, 180, 250, 0.15);
+            color: var(--accent);
+            font-weight: bold;
+            border-left: 3px solid var(--accent);
+        }
+
+
+        .menu-item i {
+            font-size: 1.4rem;
+            /* Iconos más grandes */
+            min-width: 24px;
+            text-align: center;
+        }
+
+
+        .bxl-javascript {
+            color: #f7df1e;
+        }
+
+        .bx-rocket {
+            color: #f38ba8;
+        }
+
+        .bx-code-curly {
+            color: #cba6f7;
+        }
+
+        .bxl-nodejs {
+            color: #6cc24a;
+        }
+
+        .bxl-typescript {
+            color: #3178c6;
+        }
+
+        .bxl-angular {
+            color: #dd0031;
+        }
+
+        .bxs-layer {
+            color: #dd0031;
+            filter: brightness(1.2);
+        }
+
+        .bxl-react {
+            color: #61dafb;
+        }
+
+        .bxl-vuejs {
+            color: #42b883;
+        }
+
+
+        .credits {
+            padding: 15px;
+            border-top: 1px solid #313244;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .credits span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+
+        main {
+            flex: 1;
+            background-color: #11111b;
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 1050;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+
+        @media (max-width: 768px) {
+            .mobile-header {
+                display: flex;
+            }
+
+            main {
+                padding-top: var(--header-height);
+            }
+
+            aside {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 260px;
+                transform: translateX(-100%);
+                box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5);
+            }
+
+            aside.open {
+                transform: translateX(0);
+            }
+
+            .brand-desktop {
+                display: none;
+            }
+
+            nav {
+                margin-top: var(--header-height);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-header">
+
+        <div class="brand-mobile">
+            <a href="index.html" onclick="recargarIframe();" style="text-decoration:none; color:inherit;">
+                JS - Simulacro finAL
+            </a>
+        </div>
+
+
+
+        <button class="hamburger" onclick="toggleMenu()">
+            <i class='bx bx-menu'></i> </button>
+    </div>
+
+    <div class="overlay" onclick="toggleMenu()"></div>
+
+    <aside id="sidebar">
+      <div class="brand-desktop">
+            <a href="index.html" onclick="recargarIframe();" style="text-decoration:none; color:inherit;">
+                JS - Simulacro finAL
+            </a>
+        </div>
+        <nav>
+            <button onclick="cargarExamen('paquete1.html', this)" class="menu-item active">
+                <i class='bx bxl-javascript'></i> JS – Fundamentos
+            </button>
+
+            <button onclick="cargarExamen('paquete2.html', this)" class="menu-item">
+                <i class='bx bx-rocket'></i> JS – Intermedio / Avanzado
+            </button>
+
+            <button onclick="cargarExamen('paquete3.html', this)" class="menu-item">
+                <i class='bx bx-code-curly'></i> JS – Strings & Arrays
+            </button>
+
+            <button onclick="cargarExamen('paquete4.html', this)" class="menu-item">
+                <i class='bx bxl-nodejs'></i> Node.js & TypeScript
+            </button>
+
+            <button onclick="cargarExamen('paquete5.html', this)" class="menu-item">
+                <i class='bx bxl-angular'></i> Angular – Básico
+            </button>
+
+            <button onclick="cargarExamen('paquete6.html', this)" class="menu-item">
+                <i class='bx bxs-layer'></i> Angular – Avanzado
+            </button>
+
+            <button onclick="cargarExamen('paquete7.html', this)" class="menu-item">
+                <i class='bx bxl-react'></i> React – Fundamentos
+            </button>
+            </button>
+
+            <button onclick="cargarExamen('paquete8.html', this)" class="menu-item">
+                <i class='bx bxl-vuejs'></i> Vue, Next.js & Backend
+            </button>
+        </nav>
+
+        <div class="credits" style="display:flex; align-items:center; gap:6px; justify-content:center;">
+            <span>By <a href="https://www.instagram.com/pollux_cr/" target="_blank"
+                    style="text-decoration:none; color:inherit;">Cean</a></span>
+            <img src="DIN.gif" alt="Dinosaurio" style="width:24px; height:24px;">
+        </div>
+
+
+
+    </aside>
+
+    <main>
+        <iframe id="visor" src="paquete1.html" title="Visor"></iframe>
+    </main>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.querySelector('.overlay');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        function cargarExamen(archivo, boton) {
+            const visor = document.getElementById('visor');
+
+            // Efecto Fade Out/In
+            visor.style.opacity = '0';
+            setTimeout(() => {
+                visor.src = archivo;
+                visor.onload = () => visor.style.opacity = '1';
+            }, 200);
+
+            document.querySelectorAll('.menu-item').forEach(b => b.classList.remove('active'));
+            boton.classList.add('active');
+
+            if (window.innerWidth <= 768) {
+                toggleMenu();
+            }
+        }
+
+
+
+
+        function recargarIframe() {
+            const visor = document.getElementById('visor');
+            const srcActual = visor.src;
+            visor.style.opacity = '0';
+            setTimeout(() => {
+                visor.src = srcActual; // recarga el mismo archivo
+                visor.onload = () => visor.style.opacity = '1';
+            }, 200);
+        }
+
+    </script>
+
+</body>
+
+</html>

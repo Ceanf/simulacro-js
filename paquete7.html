@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro React (301-350)</title>
+    <style>
+        :root {
+          
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #cba6f7; 
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #1e1e2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+        code {
+            background: #181825;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: var(--accent-color);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 301</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+        <h2>¡Bloque 7 Completado!</h2>
+        <p>Haz repasado React – Fundamentos</p>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+  
+    // preguntas PAQUETE 7: 301 - 350 (REACT)
+    
+
+    const db = [
+        { q: "React es una librería de:", o: ["Backend", "Interfaces de usuario (UI)", "Redes", "Base de datos"], a: 1 },
+        { q: "JSX permite:", o: ["Escribir HTML dentro de JS", "Conectar React con Vue", "Compilar TypeScript", "Crear APIs"], a: 0 },
+        { q: "¿Cuál NO es una característica de JSX?", o: ["Expresiones dentro de {}", "Debe retornar un nodo raíz", "Soporta condicionales 'if' directamente dentro del return", "Soporta fragmentos <>"], a: 2 },
+        { q: "¿Qué comando crea un proyecto React con Vite?", o: ["npx create-react", "npm create vite@latest", "npx react-new", "npm init react"], a: 1 },
+        { q: "Para iniciar un proyecto creado con Vite:", o: ["npm start", "npm run dev", "vite init", "react-run"], a: 1 },
+        { q: "Un componente de React es:", o: ["Una función o clase que retorna UI", "Una API", "Un archivo CSS", "Un servidor web"], a: 0 },
+        { q: "Para exportar un componente por defecto:", o: ["export default MiComponente", "module.export", "export ReactComponent", "component export"], a: 0 },
+        { q: "Para importar un componente default:", o: ["use MiComponente", "import MiComponente", "requireComponent()", "@importReact"], a: 1 },
+        { q: "Los props sirven para:", o: ["Crear rutas", "Pasar datos padre → hijo", "Manejar estado global", "Acceder al DOM"], a: 1 },
+        { q: "Los props son:", o: ["Mutables", "Inmutables (read-only)", "Funciones puras", "Variables globales"], a: 1 },
+        { q: "¿Qué hook crea un estado interno?", o: ["useStatus", "useState", "stateHook", "useVar"], a: 1 },
+        { q: "useState retorna:", o: ["[valor, setValor]", "{ valor, actualizar }", "{ state }", "Nada"], a: 0 },
+        { q: "¿Qué hook maneja efectos secundarios (lifecycle)?", o: ["useEffect", "useSideEffect", "sideHook", "useAction"], a: 0 },
+        { q: "useEffect(fn, []) con segundo parámetro vacío significa:", o: ["Se ejecuta siempre", "Se ejecuta una vez (al montar)", "No se ejecuta nunca", "Solo cuando hay errores"], a: 1 },
+        { q: "useEffect sin segundo parámetro:", o: ["Se ejecuta en cada render", "Nunca se ejecuta", "Solo al inicio", "Solo al hacer click"], a: 0 },
+        { q: "Para limpiar un efecto (como un setInterval) se debe:", o: ["return clear()", "return () => { ... } (función de limpieza)", "useClean()", "effect.clear"], a: 1 },
+        { q: "¿Qué hook sirve para manejar referencias al DOM?", o: ["useRef", "useDOM", "useHandle", "domRef"], a: 0 },
+        { q: "useRef cambia:", o: ["Re-renderiza el componente", "No re-renderiza al cambiar .current", "Cambia el JSX", "Resetea el estado"], a: 1 },
+        { q: "¿Qué función crea un contexto global?", o: ["useGlobal", "createContext", "useState", "useMemo"], a: 1 },
+        { q: "Para consumir un contexto:", o: ["useContext(Contexto)", "context.use()", "getContext()", "global()"], a: 0 },
+        { q: "Para memorizar cálculos costosos:", o: ["useMemo", "useCalc", "useCompute", "memoFn"], a: 0 },
+        { q: "useCallback sirve para:", o: ["Memorizar la definición de funciones", "Guardar objetos", "Actualizar el DOM", "Crear servicios"], a: 0 },
+        { q: "React Router se instala con:", o: ["npm i router-react", "npm i react-router-dom", "npm i react-navigation", "npm install react-route"], a: 1 },
+        { q: "Para definir el wrapper de rutas:", o: ["<Router>", "<BrowserRouter>", "<RouteContainer>", "<RouteApp>"], a: 1 },
+        { q: "Para declarar una ruta:", o: ["<Route url='/home'>", "<Route path='/home' element={<Home/>}/>", "<Path to='home'>", "<Page url='home'>"], a: 1 },
+        { q: "Para navegar programáticamente:", o: ["useNavigate()", "useRoute()", "useLink()", "routerPush()"], a: 0 },
+        { q: "Para obtener parámetros de la URL:", o: ["useParams", "useArguments", "getParams", "useURL"], a: 0 },
+        { q: "Para navegación declarativa (estilo Link):", o: ["<Go to='/home'/>", "<Link to='/home'>", "<NavLink url='/home'>", "<PathLink>"], a: 1 },
+        { q: "Para estilos activos en navegación:", o: ["usingActive", "<NavLink>", "<Link active>", "<RouteActive>"], a: 1 },
+        { q: "Suspense sirve para:", o: ["Acelerar el render", "Mostrar loaders mientras carga algo (lazy)", "Compilar código", "Crear rutas"], a: 1 },
+        { q: "React.lazy sirve para:", o: ["Crear rutas", "Lazy loading de componentes (code splitting)", "Crear servicios", "Formatear JSX"], a: 1 },
+        { q: "Para enviar solicitudes HTTP sin librerías externas:", o: ["React.fetch", "JSRequest", "fetch()", "send()"], a: 2 },
+        { q: "Para instalar Axios:", o: ["npm i axios", "npm install react-axios", "axios add", "npm axios"], a: 0 },
+        { q: "¿Qué devuelve axios.get()?", o: ["Un callback", "Una promesa", "Un observable", "Un router"], a: 1 },
+        { q: "Para usar Axios en React dentro de useEffect:", o: ["axios.run()", "fetchAxios()", "axios.get(...).then(...)", "get.axios()"], a: 2 },
+        { q: "Alova sirve para:", o: ["Crear animaciones", "Manejo de solicitudes HTTP reactivo (alternativa a Axios/React Query)", "Crear rutas", "Optimizar CSS"], a: 1 },
+        { q: "Los formularios controlados usan:", o: ["useState (para manejar el valor)", "useForm", "useEffect", "useController"], a: 0 },
+        { q: "En un formulario controlado, el input usa value +:", o: ["onClick", "onChange", "onSubmit", "onWrite"], a: 1 },
+        { q: "Para manejar el submit del formulario:", o: ["onSend", "onForm", "onSubmit", "submitEvent"], a: 2 },
+        { q: "event.preventDefault() sirve para:", o: ["Evitar que recargue la página", "Borrar el form", "Validar datos", "Crear estilos"], a: 0 },
+        { q: "¿Qué es un componente de presentación?", o: ["Contiene lógica pesada", "Solo muestra UI (Dumb component)", "Se conecta al servidor", "Maneja rutas"], a: 1 },
+        { q: "Un componente container sirve para:", o: ["Gestionar lógica y datos", "Mostrar colores", "Renderizar CSS", "Compilar React"], a: 0 },
+        { q: "El Virtual DOM es:", o: ["El DOM real", "Una copia ligera del DOM en memoria", "Un servidor", "Una API"], a: 1 },
+        { q: "¿Qué dispara un re-render en React?", o: ["Cambios en useState o props", "Cambios en useRef", "Cambios en comentarios", "Cambios en CSS"], a: 0 },
+        { q: "memo() sirve para:", o: ["Evitar re-renders innecesarios (HOC)", "Crear clases", "Llamar APIs", "Manejar rutas"], a: 0 },
+        { q: "¿Cuál NO causa re-render?", o: ["setState()", "Cambiar props", "Cambiar .current de un useRef", "Cambiar valores en el parent"], a: 2 },
+        { q: "¿Qué hook maneja promesas nativamente?", o: ["usePromise", "React no tiene uno nativo (antes de v19)", "useThen", "useAsync"], a: 1 },
+        { q: "Un error típico en React es:", o: ["Olvidar usar React.run()", "Actualizar estado directamente (state = ...)", "Escribir HTML fuera de return", "No incluir CSS"], a: 1 },
+        { q: "En TypeScript, un prop tipado se define con:", o: ["prop: type", "interface Props {}", "type Props = {}", "B o C"], a: 3 },
+        { q: "¿Qué herramienta compila JSX a JavaScript?", o: ["Vite", "Babel (o SWC)", "ReactCompiler", "TransformerJS"], a: 1 }
+    ];
+
+   
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 301; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+      
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+
+        progressEl.style.width = "100%";
+        
+        
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+        
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+       
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+        
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+        
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+
+    
+    loadQuestion();
+</script>
+
+</body>
+</html>

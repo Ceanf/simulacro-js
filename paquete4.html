@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Node & TypeScript (151-200)</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #94e2d5; 
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #1e1e2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+       
+        code {
+            background: #181825;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #94e2d5;
+            font-family: monospace;
+        }
+        pre {
+            background: #181825;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #45475a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 151</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+        <h2>¡Bloque 4 Completado!</h2>
+        <p>Haz repasado Node.js, NPM y TypeScript.</p>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+   
+    const db = [
+        { q: "NodeJS es:", o: ["Un lenguaje nuevo", "Un entorno de ejecución para JavaScript", "Un framework web", "Un compilador"], a: 1 },
+        { q: "¿Qué motor usa NodeJS?", o: ["Firefox SpiderMonkey", "Safari WebKit", "Chrome V8", "Opera Carakan"], a: 2 },
+        { q: "¿Qué archivo define un proyecto NodeJS?", o: ["node.json", "config.json", "package.json", "app.config"], a: 2 },
+        { q: "¿Qué comando crea package.json?", o: ["node init", "npm install", "npm init", "node pkg"], a: 2 },
+        { q: "¿Dónde se guardan las dependencias instaladas?", o: ["/modules", "/packages", "/npm", "/node_modules"], a: 3 },
+        { q: "npm install express hace:", o: ["Instala Express global", "Instala Express en el proyecto", "Actualiza Node", "Elimina dependencias"], a: 1 },
+        { q: "npm install -g instala:", o: ["Solo en el proyecto", "De forma global (sistema)", "En la nube", "Solo en dev"], a: 1 },
+        { q: "¿Qué archivo lista las dependencias?", o: ["index.js", "node.config", "package.json", "modules.txt"], a: 2 },
+        { q: "¿Qué archivo congela las versiones exactas instaladas?", o: ["node.lock", "package-lock.json", "version.json", "lockfile.js"], a: 1 },
+        { q: "CommonJS usa qué palabra para importar módulos?", o: ["import", "include", "require", "load"], a: 2 },
+        { q: "ES Modules usan:", o: ["require()", "import/export", "load()", "include()"], a: 1 },
+        { q: "¿Qué imprime?<br><pre>module.exports = { x: 10 }</pre>", o: ["Exporta una variable", "Exporta un objeto", "No hace nada", "Borra el módulo"], a: 1 },
+        { q: "¿Cómo importas un módulo en CommonJS?", o: ["import module from 'x'", "require('x')", "load('x')", "include('x')"], a: 1 },
+        { q: "¿Cómo importas en ES Modules?", o: ["require('x')", "import x from 'x'", "module.get(x)", "load(x)"], a: 1 },
+        { q: "¿Qué módulo nativo maneja archivos en Node?", o: ["http", "fs", "net", "file"], a: 1 },
+        { q: "¿Qué método lee archivos de forma sincrónica?", o: ["fs.read()", "fs.getFile()", "fs.readFileSync()", "fs.syncRead()"], a: 2 },
+        { q: "Forma correcta de leer un archivo (async standard):", o: ["fs.read('a.txt')", "fs.get('a.txt')", "fs.readFile('a.txt', callback)", "fs.fileReadAsync()"], a: 2 },
+        { q: "¿Qué módulo crea servidores web?", o: ["net", "http", "file", "server"], a: 1 },
+        { q: "Puerto por defecto del protocolo HTTP:", o: ["443", "3000", "8080", "80"], a: 3 },
+        { q: "¿Qué hace este código?<br><pre>http.createServer((req,res)=>{ res.end('Hola') })</pre>", o: ["Crea un servidor", "Cierra Node", "Borra archivos", "Error"], a: 0 },
+        { q: "¿Qué método termina una respuesta HTTP en Node puro?", o: ["res.finish()", "res.send()", "res.end()", "res.close()"], a: 2 },
+        { q: "¿Qué hace req.url?", o: ["Muestra la ruta solicitada", "Ejecuta la URL", "Borra la ruta", "Retorna un objeto vacío"], a: 0 },
+        { q: "¿Qué hace req.method?", o: ["Indica GET, POST, etc.", "Crea métodos", "Cambia el servidor", "Retorna JSON"], a: 0 },
+        { q: "Para instalar TypeScript globalmente:", o: ["npm install ts", "npm install -g typescript", "npm add typescript-runtime", "node install ts"], a: 1 },
+        { q: "¿Qué comando compila TypeScript?", o: ["tsc", "ts-run", "ts-compile", "node-ts"], a: 0 },
+        { q: "¿Qué archivo configura TS?", o: ["ts.json", "typescript.config", "tsconfig.json", "config.ts"], a: 2 },
+        { q: "TypeScript es:", o: ["Un lenguaje nuevo no basado en JS", "Un superset de JavaScript", "Un reemplazo del navegador", "Un motor de ejecución"], a: 1 },
+        { q: "¿Qué agrega TypeScript principalmente?", o: ["Tipos estáticos", "Diseño gráfico", "Inteligencia artificial", "CSS avanzado"], a: 0 },
+        { q: "¿Qué tipo representa una variable que puede ser cualquiera (desactiva chequeo)?", o: ["any", "unknown", "object", "multi"], a: 0 },
+        { q: "readonly en TypeScript sirve para:", o: ["No modificar la propiedad", "Crear clases", "Borrar valores", "Bloquear módulos"], a: 0 },
+        { q: "¿Qué imprime?<br><pre>let x: number = 10;\nconsole.log(typeof x)</pre>", o: ["'number'", "'Number'", "number", "Error"], a: 0 },
+        { q: "¿Qué es una interface?", o: ["Un tipo para definir la forma de un objeto/clase", "Un módulo", "Un archivo HTML", "Una clase obligatoria"], a: 0 },
+        { q: "¿Qué imprime?<br><pre>interface P { x:number }\nconst obj: P = { x:10 };\nconsole.log(obj.x)</pre>", o: ["10", "undefined", "Error", "null"], a: 0 },
+        { q: "¿Qué palabra define una variable que no cambia (en JS/TS moderno)?", o: ["static", "constant", "const", "let"], a: 2 },
+        { q: "¿Qué significa strict: true en tsconfig?", o: ["Modo permisivo", "Modo muy estricto (activa flags de seguridad)", "Desactiva los tipos", "Elimina warnings"], a: 1 },
+        { q: "¿Qué tipo define valores que solo pueden ser 1 o 2?", o: ["number", "'1|2'", "union type", "literal type (union de literales)"], a: 3 },
+        { q: "¿Qué imprime?<br><pre>let n: number | string = 'Hola';\nconsole.log(n)</pre>", o: ["Hola", "undefined", "Error", "null"], a: 0 },
+        { q: "enum sirve para:", o: ["Guardar funciones", "Crear listas de valores constantes nombrados", "Crear objetos globales", "Reemplazar arrays"], a: 1 },
+        { q: "¿Qué imprime?<br><pre>enum C { A=1, B=2 }\nconsole.log(C.A)</pre>", o: ["'A'", "1", "undefined", "Error"], a: 1 },
+        { q: "¿Qué hace el tipo never?", o: ["Tipo para funciones que nunca retornan (error/loop)", "Representa cualquier tipo", "Tipo de error", "Tipo matemático"], a: 0 },
+        { q: "¿Qué imprime?<br><pre>let a: unknown = 10;\nconsole.log(a)</pre>", o: ["10", "undefined", "Error", "null"], a: 0 },
+        { q: "Las funciones en TypeScript deberían:", o: ["No tiparse", "Tipar parámetros y retorno si es necesario", "Ser globales", "Ser exportadas"], a: 1 },
+        { q: "¿Qué imprime?<br><pre>function s(a:number,b:number):number{ return a+b }\nconsole.log(s(2,3))</pre>", o: ["23", "5", "'5'", "undefined"], a: 1 },
+        { q: "¿Para qué sirve 'as' en TypeScript?", o: ["Cast o assertion de tipo", "Crear alias de módulos", "Importar archivos", "Crear carpetas"], a: 0 },
+        { q: "¿Qué imprime?<br><pre>let x = 'hola' as string;\nconsole.log(x)</pre>", o: ["hola", "Error", "undefined", "null"], a: 0 },
+        { q: "¿Qué símbolo indica que una propiedad es opcional (puede ser undefined)?", o: ["number?", "Maybe", "optional", "?"], a: 3 },
+        { q: "¿Qué imprime?<br><pre>function f(x?:number){ console.log(x) }\nf();</pre>", o: ["undefined", "null", "0", "Error"], a: 0 },
+        { q: "¿Qué hace tsc --watch?", o: ["Solo compila", "Compila y observa cambios en tiempo real", "Borra archivos", "Ejecuta Node automáticamente"], a: 1 },
+        { q: "¿Qué genera TypeScript al compilar?", o: ["archivos .java", "archivos .ts", "archivos .cpp", "archivos .js"], a: 3 },
+        { q: "¿Qué hace declare?", o: ["Declara tipos/variables existentes sin implementarlos (ambient)", "Crea funciones nuevas", "Elimina variables", "Convierte JS a TS"], a: 0 }
+    ];
+
+    
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 151; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+        
+        progressEl.style.width = "100%";
+        
+        
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+        
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+        
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+        
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+        
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+    
+    loadQuestion();
+</script>
+
+</body>
+</html>

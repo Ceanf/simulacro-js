@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Angular Básico (201-250)</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #dd0031; 
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+       
+        code {
+            background: #181825;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #dd0031;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 201</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+        <h2>¡Bloque 5 Completado!</h2>
+        <p>Haz repasado Angular – Básico</p>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    
+    // preguntas PAQUETE 5: 201 - 250 (Angular Básico)
+    
+
+    const db = [
+        { q: "Angular es un framework basado en:", o: ["Java", "TypeScript", "Python", "PHP"], a: 1 },
+        { q: "¿Qué comando crea un nuevo proyecto Angular?", o: ["ng new", "ng start", "npm init angular", "ng init"], a: 0 },
+        { q: "El archivo principal de configuración del proyecto Angular es:", o: ["angular.json", "package.json", "config.json", "module.json"], a: 0 },
+        { q: "¿Qué decorador define un componente en Angular?", o: ["@Module", "@Inject", "@Component", "@Service"], a: 2 },
+        { q: "¿Qué comando sirve para levantar el servidor local?", o: ["ng server", "ng start", "ng run", "ng serve"], a: 3 },
+        { q: "El root component principal en Angular es:", o: ["AppRoot", "MainComponent", "AppComponent", "RootModule"], a: 2 },
+        { q: "¿Qué decorador define un módulo en Angular?", o: ["@Module", "@NgModule", "@Component", "@Injectable"], a: 1 },
+        { q: "Para generar un componente con CLI:", o: ["ng make component", "ng g c", "ng component add", "ng c new"], a: 1 },
+        { q: "¿Qué archivo contiene rutas del proyecto?", o: ["app.routes.ts", "app-routing.module.ts", "router.ts", "routes.config.ts"], a: 1 },
+        { q: "¿Cómo se llama el archivo principal de TypeScript donde arranca Angular?", o: ["main.ts", "index.ts", "app.ts", "angular.ts"], a: 0 },
+        { q: "¿Qué estructura debe tener un componente?", o: ["HTML + PHP + JS", "TS + CSS + HTML", "TS + XML", "CSS + JSON"], a: 1 },
+        { q: "¿Qué atributo del decorador @Component indica el template HTML?", o: ["htmlUrl", "templateUrl", "viewUrl", "pageUrl"], a: 1 },
+        { q: "¿Qué comando genera un módulo?", o: ["ng g m", "ng gen module", "ng mk module", "ng new module"], a: 0 },
+        { q: "Para declarar una variable visible en el HTML del componente:", o: ["Debe ser privada", "Debe ser global", "Debe estar en el class y ser pública", "Debe estar en un archivo .json"], a: 2 },
+        { q: "Angular utiliza un sistema de:", o: ["Templates y bindings", "Server-side rendering", "Rutas dinámicas automáticas", "Ninguna"], a: 0 },
+        { q: "El two-way data binding usa:", o: ["`[[]]`", "`{{}}`", "`[()]`", "`(( ))`"], a: 2 },
+        { q: "Las interpolaciones en Angular usan:", o: ["`{{ }}`", "`[[]]`", "`(( ))`", "`%% %%`"], a: 0 },
+        { q: "El one-way binding desde TS → HTML usa:", o: ["`{{ }}`", "`[ ]`", "`()`", "`[()]`"], a: 1 },
+        { q: "El event binding usa:", o: ["`[click]`", "`(click)`", "`click=''`", "`{click}`"], a: 1 },
+        { q: "Para leer un valor ingresado por el usuario (two-way), se usa:", o: ["ng-model", "v-model", "name-binding", "`[(ngModel)]`"], a: 3 },
+        { q: "El ngModel pertenece al módulo:", o: ["FormsModule", "ReactiveFormsModule", "NgModule", "HttpClientModule"], a: 0 },
+        { q: "Para usar ngModel debemos importar:", o: ["app.module.ts", "router.module.ts", "forms.module.ts", "formsModule en app.module.ts"], a: 3 },
+        { q: "Los pipes en Angular sirven para:", o: ["Cambiar el color de la página", "Transformar visualmente datos", "Cifrar datos", "Crear APIs"], a: 1 },
+        { q: "Un pipe se usa así:", o: ["`{{ valor | pipe }}`", "`(( valor | pipe ))`", "`[% valor | pipe %]`", "`valor(pipe)`"], a: 0 },
+        { q: "El pipe para convertir a mayúsculas es:", o: ["upperPipe", "uppercase", "toUpper", "upper()"], a: 1 },
+        { q: "El pipe para convertir fechas:", o: ["toDate", "date", "datetime", "datePipe"], a: 1 },
+        { q: "¿Cómo mostramos una lista con ngFor?", o: ["for(item in items)", "`*ngFor='let item of items'`", "`*for='items'`", "v-for='item in items'"], a: 1 },
+        { q: "¿Cómo mostramos un condicional en Angular?", o: ["*condition", "*ngIf", "*if", "v-if"], a: 1 },
+        { q: "Para mostrar un elemento solo cuando una condición es falsa:", o: ["`*ngIf='!cond'`", "`*ngIf='cond=false'`", "(ng-hide)", "hideIf"], a: 0 },
+        { q: "La comunicación padre → hijo usa:", o: ["@Input", "@Output", "@Share", "@Bind"], a: 0 },
+        { q: "La comunicación hijo → padre usa:", o: ["@Emit", "@Output + EventEmitter", "@Parent", "@Send"], a: 1 },
+        { q: "¿En qué archivo se declaran componentes (tradicional)?", o: ["index.html", "app.module.ts", "styles.css", "main.ts"], a: 1 },
+        { q: "El CLI significa:", o: ["Client Line Interface", "Command Language Interpreter", "Command Line Interface", "Console Line Installer"], a: 2 },
+        { q: "¿Qué ventaja principal tiene Angular?", o: ["No usa TypeScript", "Arquitectura basada en módulos y escalabilidad", "Es más rápido que todos", "No usa componentes"], a: 1 },
+        { q: "Para agregar Bootstrap en Angular se usa (CLI):", o: ["npm i bootstrap", "ng add bootstrap", "add bootstrap", "npm new bootstrap"], a: 1 },
+        { q: "¿Dónde se enlaza Bootstrap después de instalarlo?", o: ["app.component.ts", "angular.json", "styles.ts", "index.ts"], a: 1 },
+        { q: "Angular usa un sistema de:", o: ["MVC", "MVVM basado en componentes", "POO directo", "Hooks"], a: 1 },
+        { q: "¿Qué comando compila para producción?", o: ["ng build", "ng build --prod", "ng compile", "build ng"], a: 1 },
+        { q: "¿Qué es un servicio en Angular?", o: ["Un componente oculto", "Una clase que maneja lógica y se puede inyectar", "Un archivo HTML", "Un módulo"], a: 1 },
+        { q: "Los servicios usan el decorador:", o: ["@Service", "@Injectable", "@Component", "@Module"], a: 1 },
+        { q: "El mecanismo para inyectar dependencias es:", o: ["InjectionJS", "DI (Dependency Injection)", "Modules Injection", "Bind Injection"], a: 1 },
+        { q: "¿Qué comando crea un servicio?", o: ["ng g s", "ng make service", "ng generate injectable", "ng new service"], a: 0 },
+        { q: "¿Dónde se declara un servicio (normalmente)?", o: ["providers: []", "imports: []", "declarations: []", "bootstrap: []"], a: 0 },
+        { q: "Para usar HTTP en Angular se importa:", o: ["FormsModule", "HttpClientModule", "NetworkModule", "AngularHttp"], a: 1 },
+        { q: "El método para hacer GET es:", o: ["http.fetch()", "http.get()", "http.Get()", "HttpClient.get()"], a: 1 },
+        { q: "¿Qué retorna un http.get() de Angular?", o: ["Promise", "Observable", "Function", "Callback"], a: 1 },
+        { q: "Un Observable se usa con:", o: [".listen()", ".then()", ".subscribe()", ".await()"], a: 2 },
+        { q: "Angular Router permite:", o: ["Crear API REST", "Navegar entre vistas (SPA)", "Crear animaciones", "Compilar TypeScript"], a: 1 },
+        { q: "Para navegar con código se usa:", o: ["this.route.go()", "this.router.navigate()", "router.move()", "goTo()"], a: 1 },
+        { q: "Las rutas deben importarse en:", o: ["app-routing.module.ts", "index.html", "angular.routes", "router.json"], a: 0 }
+    ];
+
+  
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 201; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+       
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+     
+        progressEl.style.width = "100%";
+        
+       
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+       
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+       
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+        
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+      
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+
+    
+    loadQuestion();
+</script>
+
+</body>
+</html>

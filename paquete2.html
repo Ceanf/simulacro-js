@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro JS Avanzado (51-100)</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #f9e2af; 
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #1e1e2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+        
+        code {
+            background: #11111b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            color: #f5c2e7;
+        }
+        pre {
+            background: #11111b;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+            text-align: left;
+            font-size: 0.9rem;
+            border: 1px solid #45475a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 51</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+        <h2>¡Bloque 2 Completado!</h2>
+        <p>Haz repasado JS – Intermedio / Avanzado.</p>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    
+    //preguntas PAQUETE 2: 51 - 100
+   
+
+    const db = [
+        { q: "¿Qué es un closure en JavaScript?", o: ["Una función que retorna otra función y recuerda su scope", "Una función que se ejecuta automáticamente", "Un método de un objeto", "Una función que solo existe en modo estricto"], a: 0 },
+        { q: "¿Qué valor muestra este código?<br><pre>let x = 10;\nfunction test() {\n console.log(x);\n let x = 5;\n}\ntest();</pre>", o: ["10", "5", "undefined", "Error (ReferenceError)"], a: 3 }, // TDZ
+        { q: "¿Qué tipo de dato es NaN?", o: ["number", "undefined", "object", "null"], a: 0 },
+        { q: "¿Qué imprime console.log(typeof null)?", o: ["'null'", "'undefined'", "'object'", "'string'"], a: 2 },
+        { q: "¿Qué es hoisting?", o: ["Reordenar funciones al final", "Mover declaraciones arriba del scope", "Convertir funciones en clases", "Invocar funciones asíncronas"], a: 1 },
+        { q: "El operador == compara:", o: ["Solo tipo", "Solo valor", "Valor y hace conversión de tipo", "Tipo y valor estrictamente"], a: 2 },
+        { q: "¿Qué imprime console.log([] == 0)?", o: ["true", "false", "undefined", "Error"], a: 0 },
+        { q: "¿Qué valor retorna Boolean('0')?", o: ["false", "true", "undefined", "0"], a: 1 },
+        { q: "¿Qué método detiene la propagación de un evento?", o: ["stopImmediate()", "stopPropagation()", "prevent()", "blockEvent()"], a: 1 },
+        { q: "¿Qué método evita el comportamiento por defecto?", o: ["preventDefault()", "stopPropagation()", "avoidDefault()", "stop()"], a: 0 },
+        { q: "¿Qué imprime console.log(typeof NaN)?", o: ["'number'", "'string'", "'NaN'", "'undefined'"], a: 0 },
+        { q: "¿Qué es una IIFE?", o: ["Función que se ejecuta inmediatamente", "Función asíncrona", "Función de clase", "Evento global"], a: 0 },
+        { q: "¿Qué imprime console.log([] + [])?", o: ["'[]'", "'' (string vacío)", "[]", "undefined"], a: 1 },
+        { q: "¿Qué imprime console.log([] + 1)?", o: ["'1'", "1", "[]", "Error"], a: 0 },
+        { q: "¿Qué es el 'event loop'?", o: ["Mecanismo que bloquea JS", "Mecanismo que gestiona tareas asíncronas", "Un ciclo for optimizado", "Una API del DOM"], a: 1 },
+        { q: "¿Cuál NO es un estado de una Promesa?", o: ["pending", "waiting", "fulfilled", "rejected"], a: 1 },
+        { q: "¿Qué imprime Promise.resolve(5).then(console.log)?", o: ["5", "undefined", "Promise {5}", "Error"], a: 0 },
+        { q: "¿Qué orden imprime?<br><pre>console.log('A');\nsetTimeout(()=>console.log('B'),0);\nconsole.log('C');</pre>", o: ["A B C", "B A C", "A C B", "C A B"], a: 2 },
+        { q: "¿Qué pasa si no manejas un error en async/await?", o: ["Nada", "Se convierte en un reject de una promesa (UnhandledRejection)", "El código continúa normalmente", "El programa se detiene para siempre"], a: 1 },
+        { q: "¿Qué imprime este código?<br><pre>async function f(){ return 5; }\nconsole.log(f());</pre>", o: ["5", "Promise {5}", "undefined", "Error"], a: 1 },
+        { q: "¿Cómo conviertes un objeto en JSON?", o: ["JSON.get(obj)", "JSON.stringify(obj)", "JSON.parse(obj)", "JSON.object(obj)"], a: 1 },
+        { q: "¿Cómo conviertes JSON string a objeto?", o: ["JSON.stringify()", "JSON.parse()", "JSON.toObject()", "JSON.object()"], a: 1 },
+        { q: "¿Cuál es el valor de 'this' en el scope global (modo no estricto)?", o: ["undefined", "window (o global)", "global", "document"], a: 1 },
+        { q: "¿Qué hace el método bind()?", o: ["Ejecuta inmediatamente", "Crea una nueva función con 'this' fijo", "Crea un callback", "Quita el 'this'"], a: 1 },
+        { q: "¿Qué imprime?<br><pre>const obj = {\n x: 10,\n f: () => console.log(this.x)\n}\nobj.f()</pre>", o: ["10", "undefined", "Error", "null"], a: 1 },
+        { q: "¿Qué imprime console.log([1,2,3].map(x => x*2))?", o: ["1,2,3", "[2,4,6]", "[1,2,3, x=>x*2]", "undefined"], a: 1 },
+        { q: "¿Qué imprime console.log([1,2,3].filter(x => x>1))?", o: ["[2,3]", "[1,2]", "undefined", "[ ]"], a: 0 },
+        { q: "¿Qué método se usa para acumular valores en un array?", o: ["accumulate()", "reduce()", "compact()", "summary()"], a: 1 },
+        { q: "¿Qué imprime console.log('5' - 2)?", o: ["3", "'3'", "Error", "undefined"], a: 0 },
+        { q: "¿Qué imprime console.log('5' + 2)?", o: ["'52'", "7", "Error", "undefined"], a: 0 },
+        { q: "¿Cuál método clona un array de forma superficial (shallow)?", o: ["arr.copy()", "[...arr]", "clone(arr)", "arr.duplicate()"], a: 1 },
+        { q: "¿Qué imprime console.log(0 === -0)?", o: ["true", "false", "undefined", "Error"], a: 0 },
+        { q: "¿Qué hace Object.freeze()?", o: ["Congela propiedades y evita modificaciones", "Elimina propiedades", "Duplica propiedades", "Convierte a string"], a: 0 },
+        { q: "¿Qué imprime console.log(typeof [])?", o: ["'array'", "'object'", "'list'", "'collection'"], a: 1 },
+        { q: "¿Qué imprime console.log(typeof function(){})?", o: ["'function'", "'object'", "'callable'", "'method'"], a: 0 },
+        { q: "¿Cuál es el valor de 'this' en una arrow function?", o: ["Según donde se invoque", "Según donde se defina (lexical scope)", "Siempre window", "Siempre null"], a: 1 },
+        { q: "¿Qué imprime console.log('hello'.toUpperCase())?", o: ["HELLO", "hello", "Error", "Undefined"], a: 0 },
+        { q: "¿Qué imprime console.log([1,2,3].length)?", o: ["2", "3", "4", "undefined"], a: 1 },
+        { q: "¿Qué método agrega elementos al final del array?", o: ["append()", "push()", "end()", "attach()"], a: 1 },
+        { q: "¿Qué método elimina el último elemento del array?", o: ["pop()", "removeLast()", "shift()", "cutLast()"], a: 0 },
+        { q: "¿Qué imprime console.log([1,2,3].shift())? (Retorna el eliminado)", o: ["1", "3", "undefined", "Error"], a: 0 },
+        { q: "¿Qué hace splice()?", o: ["Filtrar", "Modificar el array (agregar/borrar)", "Copiar", "Ordenar"], a: 1 },
+        { q: "¿Qué imprime console.log('abc'.includes('b'))?", o: ["true", "false", "undefined", "Error"], a: 0 },
+        { q: "¿Qué retorna Number('abc')?", o: ["'abc'", "NaN", "undefined", "Error"], a: 1 },
+        { q: "¿Qué imprime console.log(!!'hola')?", o: ["false", "true", "undefined", "Error"], a: 1 },
+        { q: "¿Qué método sirve para combinar arrays?", o: ["merge()", "concat()", "joinArray()", "plus()"], a: 1 },
+        { q: "¿Qué imprime console.log([1,2,3].join('-'))?", o: ["'1-2-3'", "'123'", "[1,2,3]", "undefined"], a: 0 },
+        { q: "¿Qué imprime console.log(isNaN('hola'))?", o: ["true", "false", "undefined", "Error"], a: 0 },
+        { q: "¿Qué imprime console.log(Math.max(1,5,3))?", o: ["3", "5", "1", "undefined"], a: 1 },
+        { q: "¿Qué imprime console.log(typeof Infinity)?", o: ["'infinity'", "'number'", "'undefined'", "'object'"], a: 1 }
+    ];
+
+    
+    // parte loGICA
+    
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 51; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        // Actualizar Textos
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+   function showResults() {
+        
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+      
+        progressEl.style.width = "100%";
+        
+       
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+        
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+       
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+      
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+       
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+
+    
+    loadQuestion();
+</script>
+
+</body>
+</html>

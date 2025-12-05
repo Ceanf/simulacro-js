@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Final - Vue & Backend (351-400)</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2e;
+            --card-bg: #2b2b40;
+            --text-color: #cdd6f4;
+            --accent-color: #42b883; /* Verde Vue.js */
+            --correct-color: #a6e3a1;
+            --wrong-color: #f38ba8;
+            --hover-color: #313244;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--hover-color);
+            padding-bottom: 10px;
+        }
+
+        h2 { margin: 0; color: var(--accent-color); }
+        
+        .progress-bar {
+            background-color: var(--hover-color);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        button.option {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        button.option:hover:not([disabled]) {
+            background: var(--hover-color);
+            border-color: var(--accent-color);
+        }
+
+        button.option.correct {
+            background: var(--correct-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--correct-color);
+        }
+
+        button.option.wrong {
+            background: var(--wrong-color);
+            color: #1e1e2e;
+            font-weight: bold;
+            border-color: var(--wrong-color);
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-next {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            color: #1e1e2e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn-next:hover { opacity: 0.9; }
+        .hidden { display: none; }
+
+        .result-box {
+            text-align: center;
+        }
+        .result-score { font-size: 3rem; color: var(--accent-color); margin: 20px 0; }
+        
+        code {
+            background: #181825;
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: #42b883;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span id="question-counter">Pregunta 351</span>
+        <span id="score-display">Puntos: 0</span>
+    </header>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="quiz-area">
+        <div class="question-text" id="question">Cargando...</div>
+        <div class="options-grid" id="options"></div>
+        <div class="controls">
+            <button id="next-btn" class="btn-next hidden" onclick="nextQuestion()">Siguiente ➜</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden result-box">
+          <h2>¡Bloque 8 Completado!</h2>
+        <h2>Haz repasado Vue, Next.js & Backend</h2>
+        <div class="result-score" id="final-score">0/0</div>
+        <button class="btn-next" onclick="location.reload()">Practicar de nuevo</button>
+    </div>
+</div>
+
+<script>
+  
+    // preguntas PAQUETE 8: 351 - 400 (Vue, Next, Backend)
+   
+
+    const db = [
+        { q: "¿Qué es Vue.js?", o: ["Un lenguaje de programación", "Un framework CSS", "Un framework progresivo para construir interfaces", "Un servidor web"], a: 2 },
+        { q: "¿Qué comando crea un proyecto Vue con Vite?", o: ["vue start", "npm create vue@latest", "vue init project", "vite vue new"], a: 1 },
+        { q: "¿Qué archivo es el punto de entrada principal en Vue 3?", o: ["app.js", "main.js", "index.vue", "root.js"], a: 1 },
+        { q: "En Vue, el template se escribe dentro de:", o: ["<script>", "<template>", "<html>", "<view>"], a: 1 },
+        { q: "¿Qué hace ref() en Vue 3?", o: ["Crea una constante", "Crea variables reactivas", "Crea estilos", "Crea un componente"], a: 1 },
+        { q: "¿Qué es el Composition API?", o: ["Una librería externa", "Una manera de escribir lógica usando setup()", "Un reemplazo obligatorio del Options API", "Una API de HTML5"], a: 1 },
+        { q: "El hook que se ejecuta al montar el componente es:", o: ["mounted()", "created()", "start()", "load()"], a: 0 }, 
+        { q: "En Vue, v-for sirve para:", o: ["Crear estilos", "Iterar listas", "Llamar funciones", "Crear componentes"], a: 1 },
+        { q: "En Vue, v-bind se usa para:", o: ["Establecer eventos", "Enlazar atributos dinámicos", "Crear rutas", "Definir estilos"], a: 1 },
+        { q: "v-model sirve para:", o: ["Llamar funciones", "Sincronización de datos (two-way binding)", "Estilos dinámicos", "Crear APIs"], a: 1 },
+        { q: "Vue Router sirve para:", o: ["Servir APIs", "Manejar rutas del frontend", "Procesar imágenes", "Crear bases de datos"], a: 1 },
+        { q: "¿Qué es Next.js?", o: ["Un servidor SQL", "Un framework de React para aplicaciones fullstack", "Un framework de Vue", "Un motor de plantillas"], a: 1 },
+        { q: "Next.js permite principalmente:", o: ["Renderizado del lado del servidor (SSR)", "Solo renderizado del lado del cliente", "Solo HTML estático", "Solo aplicaciones móviles"], a: 0 },
+        { q: "Una ventaja clave de Next.js es:", o: ["No requiere React", "SEO mejorado por SSR", "No necesita JavaScript", "Corre solo en PHP"], a: 1 },
+        { q: "¿Qué carpeta contiene las rutas en Next 13+ (App Router)?", o: ["/src", "/pages", "/app", "/views"], a: 2 },
+        { q: "¿Qué es Express?", o: ["Un sistema operativo", "Un framework para Node.js", "Un lenguaje", "Una base de datos"], a: 1 },
+        { q: "Express permite:", o: ["Crear interfaces gráficas", "Crear servidores HTTP y APIs", "Crear estilos CSS", "Renderizar componentes"], a: 1 },
+        { q: "¿Qué comando instala Express?", o: ["npm install express", "node add express", "express install", "npx express"], a: 0 },
+        { q: "¿Qué método HTTP se usa para obtener información?", o: ["POST", "GET", "PUT", "DELETE"], a: 1 },
+        { q: "¿Qué método se usa para crear información?", o: ["GET", "DELETE", "POST", "HEAD"], a: 2 },
+        { q: "¿Qué método se usa para actualizar información completa?", o: ["PUT", "GET", "OPTIONS", "FETCH"], a: 0 }, 
+        { q: "¿Qué método se usa para eliminar información?", o: ["GET", "DELETE", "REMOVE", "KILL"], a: 1 },
+        { q: "¿Qué significa REST?", o: ["Real State Transfer", "Representational State Transfer", "Random Server Transfer", "Remote Stack Transfer"], a: 1 },
+        { q: "¿Qué es JSON?", o: ["Un lenguaje de programación", "Un formato de datos ligero", "Un framework", "Un sistema operativo"], a: 1 },
+        { q: "¿Qué comando inicia un proyecto Node con configuración por defecto?", o: ["node init", "npm start", "npm init -y", "node start"], a: 2 },
+        { q: "¿Para qué sirve app.use() en Express?", o: ["Crear componentes", "Registrar middlewares", "Leer imágenes", "Crear CSS"], a: 1 },
+        { q: "En Express, 'req' representa:", o: ["La respuesta", "La solicitud del cliente", "El servidor", "La base de datos"], a: 1 },
+        { q: "res.json() sirve para:", o: ["Escribir archivos", "Devolver datos en formato JSON", "Convertir una imagen", "Crear un socket"], a: 1 },
+        { q: "¿Qué es un middleware?", o: ["Un programa externo", "Una función que se ejecuta antes de llegar a la ruta final", "Un archivo HTML", "Un motor de plantillas"], a: 1 },
+        { q: "¿Qué puerto por defecto se suele usar en tutoriales de Express?", o: ["80", "3000", "5000", "9000"], a: 1 },
+        { q: "¿Qué librería se usa para permitir CORS?", o: ["axios", "cors", "fetch", "token"], a: 1 },
+        { q: "¿Qué es Axios?", o: ["Un framework", "Una librería para hacer solicitudes HTTP", "Un servidor", "Una base de datos"], a: 1 },
+        { q: "¿Qué devuelve axios.get()?", o: ["Una promesa", "Un número", "Un JSON directamente", "Un archivo"], a: 0 },
+        { q: "¿Qué es una API?", o: ["Un sistema operativo", "Un contrato o interfaz para comunicar software", "Un virus", "Un servidor web"], a: 1 },
+        { q: "¿Qué significa CRUD?", o: ["Create, Read, Update, Delete", "Create, Run, Upload, Download", "Code, Render, Update, Deliver", "None"], a: 0 },
+        { q: "En REST, un recurso es:", o: ["Un componente HTML", "Una entidad (usuarios, productos, etc.)", "Una variable", "Un archivo CSS"], a: 1 },
+        { q: "¿Qué código HTTP representa éxito?", o: ["200", "404", "500", "401"], a: 0 },
+        { q: "¿Qué código HTTP indica creación exitosa?", o: ["200", "201", "300", "401"], a: 1 },
+        { q: "¿Qué código indica 'No autorizado'?", o: ["500", "401", "200", "201"], a: 1 },
+        { q: "Qué significa 404?", o: ["Error del servidor", "Recurso no encontrado", "No autorizado", "Conflicto"], a: 1 },
+        { q: "Qué significa 500?", o: ["Error interno del servidor", "Usuario no encontrado", "Sin conexión", "Redireccionamiento"], a: 0 },
+        { q: "¿Qué es MongoDB?", o: ["Una base de datos relacional", "Una base de datos NoSQL orientada a documentos", "Un framework HTML", "Un ORM"], a: 1 },
+        { q: "¿Qué es Mongoose?", o: ["Un lenguaje de programación", "Un ODM para MongoDB", "Un motor de plantillas", "Un framework CSS"], a: 1 },
+        { q: "¿Qué comando levanta un servidor Express (si el archivo es server.js)?", o: ["npm express start", "node server.js", "express serve", "node run"], a: 1 },
+        { q: "¿Qué es un token JWT?", o: ["Un CSS", "Un token firmado usado para autenticación", "Un archivo ZIP", "Un framework"], a: 1 },
+        { q: "¿Qué método firma un token JWT?", o: ["jwt.sign()", "jwt.token()", "jwt.create()", "jwt.encode()"], a: 0 },
+        { q: "¿Qué se guarda en un archivo .env?", o: ["HTML", "Variables de entorno (claves, puertos)", "Imágenes", "CSS"], a: 1 },
+        { q: "¿Qué librería carga el archivo .env en Node?", o: ["dotenv", "cors", "nodemon", "axios"], a: 0 },
+        { q: "¿Qué es Postman?", o: ["Un editor de código", "Un cliente para probar APIs", "Un servidor", "Una base de datos"], a: 1 },
+        { q: "¿Qué es una API RESTful?", o: ["Una API que sigue los principios de REST", "Una API sin JSON", "Una API sin rutas", "Una API solo de frontend"], a: 0 }
+    ];
+
+    
+    let currentIdx = 0;
+    let score = 0;
+    const startQuestionNum = 351; 
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("question-counter");
+    const scoreEl = document.getElementById("score-display");
+    const progressEl = document.getElementById("progress-fill");
+    const quizArea = document.getElementById("quiz-area");
+    const resultArea = document.getElementById("result-area");
+    const finalScoreEl = document.getElementById("final-score");
+
+    function loadQuestion() {
+        const data = db[currentIdx];
+        
+        questionEl.innerHTML = `${startQuestionNum + currentIdx}. ${data.q}`;
+        counterEl.textContent = `Pregunta ${startQuestionNum + currentIdx} de ${startQuestionNum + db.length - 1}`;
+        progressEl.style.width = `${((currentIdx) / db.length) * 100}%`;
+        
+        optionsEl.innerHTML = "";
+        nextBtn.classList.add("hidden");
+
+        data.o.forEach((opt, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option");
+            btn.textContent = opt;
+            btn.onclick = () => checkAnswer(index, btn, data.a);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selectedIndex, btn, correctIndex) {
+        const allBtns = optionsEl.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selectedIndex === correctIndex) {
+            btn.classList.add("correct");
+            score++;
+            scoreEl.textContent = `Puntos: ${score}`;
+        } else {
+            btn.classList.add("wrong");
+            allBtns[correctIndex].classList.add("correct");
+        }
+
+        nextBtn.classList.remove("hidden");
+        
+        if (currentIdx === db.length - 1) {
+            nextBtn.textContent = "Ver Resultados";
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIdx < db.length - 1) {
+            currentIdx++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+   function showResults() {
+       
+        quizArea.classList.add("hidden");
+        resultArea.classList.remove("hidden");
+        
+        
+        progressEl.style.width = "100%";
+        
+       
+        finalScoreEl.textContent = `${score} / ${db.length}`;
+        
+       
+        let message = "";
+        const percentage = (score / db.length) * 100;
+        
+        if (percentage === 100) message = "¡Perfecto! 🌟 Eres un experto :)";
+        else if (percentage >= 80) message = "¡Excelente trabajo! 🚀";
+        else if (percentage >= 60) message = "Bien, pero repasa un poco más. 📚";
+        else message = "Necesitas estudiar más los conceptos básicos. 💪";
+        
+        
+        const existingMsg = resultArea.querySelector(".msg-feedback");
+        if (existingMsg) existingMsg.remove();
+
+
+        const p = document.createElement("p");
+        p.classList.add("msg-feedback"); 
+        p.textContent = message;
+        p.style.color = "var(--text-color)";
+        p.style.fontSize = "1.2rem";
+        p.style.marginTop = "10px";
+        
+        
+        resultArea.insertBefore(p, finalScoreEl);
+    }
+
+    
+    loadQuestion();
+</script>
+
+</body>
+</html>
